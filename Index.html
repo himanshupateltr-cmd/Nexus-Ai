@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI | Digital Trust Intelligence</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#101c35;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#39b8e8}
+.hero{padding:55px 7%;background:#172b4d;color:white}
+.hero h1{font-size:38px;margin:0 0 12px}
+.hero p{color:#c6d4e9;line-height:1.6}
+main{max-width:900px;margin:30px auto;padding:0 18px}
+.panel{background:white;padding:25px;border-radius:15px;box-shadow:0 5px 25px #182b4910}
+input{width:100%;padding:15px;border:1px solid #ccd4e0;border-radius:8px;font-size:16px;margin:12px 0}
+button{background:#087db5;color:white;border:0;padding:14px 20px;border-radius:8px;font-size:16px;cursor:pointer}
+#result{margin-top:20px;padding:15px;border-radius:8px;background:#eef5fa;line-height:1.6;display:none}
+.note{font-size:13px;color:#65748b;margin-top:15px}
+footer{text-align:center;padding:30px;color:#718096}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">NEXUS<span> AI</span></div>
+<div>Digital Trust Platform</div>
+</header>
+<section class="hero">
+<h1>Build a Safer Digital World.</h1>
+<p>Investigate suspicious links and understand digital risk signals with NEXUS AI.</p>
+</section>
+<main>
+<div class="panel">
+<h2>Scam Link Analyzer</h2>
+<p>Enter a website URL to inspect its basic structure.</p>
+<input id="url" type="url" placeholder="https://example.com">
+<button onclick="analyze()">Analyze Website</button>
+<div id="result"></div>
+<p class="note">Demo version: This tool checks basic URL patterns only. It does not verify whether a website is safe or fraudulent.</p>
+</div>
+</main>
+<footer>© 2026 NEXUS AI · Digital Trust Intelligence</footer>
+<script>
+function analyze(){
+const value=document.getElementById("url").value.trim();
+const result=document.getElementById("result");
+result.style.display="block";
+try{
+const u=new URL(value);
+if(!["http:","https:"].includes(u.protocol)) throw new Error();
+let signals=[];
+if(u.protocol==="http:") signals.push("Website does not use HTTPS.");
+if(u.hostname.includes("xn--")) signals.push("Domain uses internationalized encoding.");
+if(u.hostname.split(".").length>4) signals.push("Unusually many subdomains.");
+if(u.hostname.length>50) signals.push("Unusually long domain name.");
+result.innerHTML="<b>Basic URL inspection</b><br>Domain: "+u.hostname+
+"<br>"+(signals.length?signals.map(s=>"• "+s).join("<br>"):"No basic URL patterns detected.")+
+"<br><br><b>Important:</b> These signals do not prove a website is safe or fraudulent.";
+}catch(e){
+result.textContent="Please enter a valid URL beginning with https:// or http://";
+}
+}
+</script>
+</body>
+</html>
